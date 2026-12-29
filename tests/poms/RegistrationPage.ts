@@ -20,6 +20,10 @@ export class RegistrationPage {
         this.submitButton = page.getByRole('button', { name: 'Create' });
     }
 
+    async navigateToRegistration() {
+        await this.page.goto("http://localhost:8080/register");
+    }
+
     /**
      * Method to navigate to login page
      */
