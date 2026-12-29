@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { RegistrationPage } from './poms/RegistrationPage.js';
 
 test('has title', async ({ page }) => {
   await page.goto('http://localhost:8080');
@@ -7,12 +8,11 @@ test('has title', async ({ page }) => {
   await expect(page).toHaveTitle(/Planetarium/);
 });
 
-// test('get started link', async ({ page }) => {
-//   await page.goto('https://playwright.dev/');
-
-//   // Click the get started link.
-//   await page.getByRole('link', { name: 'Get started' }).click();
-
-//   // Expects page to have a heading with the name of Installation.
-//   await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
-// });
+test('test register', async ({ page, request }) => {
+  const reset = await request.post("http://localhost:8080/reset");
+  expect(reset.ok()).toBeTruthy();
+  const registrationPage = new RegistrationPage(page);
+  await registrationPage.navigateToRegistration();
+  const message = await registrationPage.register("DefaultUsername", "DefaultPassword01");
+  expect(message).toBeNull();
+});
