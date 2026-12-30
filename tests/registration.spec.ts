@@ -8,9 +8,18 @@ interface HappyRegistrationInterface {
     username: string,
     password: string
 }
+interface SadRegistrationInterface {
+    username: string,
+    password: string,
+    errorMessage: string
+}
 
 // Parsing the test data from CSV files
 const happyRegistrationData = parse<HappyRegistrationInterface>(fs.readFileSync(new URL('./testData/happyUserCreation.csv', import.meta.url)), {
+    columns: true,
+    skip_empty_lines: true
+});
+const sadRegistrationData = parse<SadRegistrationInterface>(fs.readFileSync(new URL('./testData/sadUserCreation.csv', import.meta.url)), {
     columns: true,
     skip_empty_lines: true
 });
@@ -28,7 +37,18 @@ for (const record of happyRegistrationData) {
         `Happy Registration: {username:${record.username}, password:${record.password}}`,
         async ({ registrationPage }) => {
             const message = await registrationPage.register(record.username, record.password);
-            console.log(message);
             expect(message, "Expected alert box message to match").toEqual("Account created successfully");
-        });
+        }
+    );
+}
+
+// Sad user registration tests
+for (const record of sadRegistrationData) {
+    planetariumTest(
+        `Sad Registration: {username: ${record.username}, password:${record.password}}`,
+        async ({ registrationPage }) => {
+            const message = await registrationPage.register(record.username, record.password);
+            expect(message, "Expected alert box message to match").toEqual(record.errorMessage);
+        }
+    );
 }
