@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { planetariumTest } from "./interfaces/loginFixture.js";
+import { planetariumTest } from "./interfaces/fixtures.js";
 
 planetariumTest.beforeEach(async ({ loginPage, request }) => {
   await loginPage.navigateToLogin();
@@ -12,8 +12,8 @@ planetariumTest("Testing Login", async ({ loginPage }) => {
 });
 
 [
-  {username: "DefaultUsername", password: "DefaultPassw0rd"},
-  {username: "DefaultUsername2", password: "Password-_00000000000000000000"}
+  {username: "DefaultUsername", password: "Dd"},
+  {username: "De2", password: "Password-_00000000000000000000"}
 ].forEach(({ username, password }) => {
   planetariumTest(`Test Regis: ${username}, ${password}`,async ({ registrationPage }) => {
     await registrationPage.navigateToRegistration();

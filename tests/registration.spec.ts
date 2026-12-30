@@ -1,7 +1,7 @@
 import fs from "fs";
 import { parse } from "csv-parse/sync";
 import { expect } from "@playwright/test";
-import { planetariumTest } from "./interfaces/loginFixture.js";
+import { planetariumTest } from "./interfaces/fixtures.js";
 
 // Declaring interfaces for the CSV test data
 interface HappyRegistrationInterface {
