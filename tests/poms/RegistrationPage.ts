@@ -1,4 +1,5 @@
 import { type Locator, type Page, type Dialog } from "@playwright/test";
+import { url } from "inspector";
 
 export class RegistrationPOM {
     // Initializing page and the page elements

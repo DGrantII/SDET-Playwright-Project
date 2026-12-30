@@ -35,9 +35,10 @@ planetariumTest.beforeEach(async ({ registrationPage, request }) => {
 for (const record of happyRegistrationData) {
     planetariumTest(
         `Happy Registration: {username:${record.username}, password:${record.password}}`,
-        async ({ registrationPage }) => {
+        async ({ registrationPage, page }) => {
             const message = await registrationPage.register(record.username, record.password);
             expect(message, "Expected alert box message to match").toEqual("Account created successfully");
+            await expect(page, "Expected redirection to login page").toHaveTitle("Planetarium Login");
         }
     );
 }
