@@ -53,3 +53,9 @@ for (const record of sadRegistrationData) {
         }
     );
 }
+
+// Clicking the link to return to login page test
+planetariumTest("Clicking login link", async ({ registrationPage, page }) => {
+    await registrationPage.navigateToLogin();
+    await expect(page, "Expected to be on the login page").toHaveTitle("Planetarium Login");
+});
