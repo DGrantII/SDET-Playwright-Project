@@ -1,0 +1,6 @@
+planetName,filename,errorMessage
+,,Invalid planet name
+Planet0000000000000000000000000,,Invalid planet name
+Planet_- 2%,,Invalid planet name
+Mars,,Invalid planet name
+Earth,,Invalid planet name
