@@ -1,6 +1,6 @@
 import { type Locator, type Page, type Dialog } from "@playwright/test";
 
-export class RegistrationPage {
+export class RegistrationPOM {
     // Initializing page and the page elements
     readonly page: Page;
     readonly loginLink: Locator;
@@ -20,6 +20,9 @@ export class RegistrationPage {
         this.submitButton = page.getByRole('button', { name: 'Create' });
     }
 
+    /**
+     * Method to navigate to registration page
+     */
     async navigateToRegistration() {
         await this.page.goto("http://localhost:8080/register");
     }
@@ -31,24 +34,39 @@ export class RegistrationPage {
         await this.loginLink.click();
     }
 
+    /**
+     * Submits the credentials and returns a dialog message or null
+     * @param username The username to input
+     * @param password The password to input
+     * @returns The dialog message
+     */
     async register(username: string, password: string): Promise<string | null> {
         await this.usernameInput.fill(username);
         await this.passwordInput.fill(password);
 
-        let alertMessage: string | null = null;
-        let dialogHandled: Promise<void> | undefined;
+        let resolveDialog!: (message: string) => void;
+        let rejectDialog!: (message: Error) => void;
+        const dialogMessage = new Promise<string>((resolve, reject) => {
+            resolveDialog = resolve;
+            rejectDialog = reject;
+        });
 
         const handleDialog = (dialog: Dialog) => {
-            alertMessage = dialog.message();
-            dialogHandled = dialog.accept();
-        }
+            const message = dialog.message();
+            dialog.accept().then(
+                () => resolveDialog(message),
+                rejectDialog
+            );
+        };
 
-        this.page.on("dialog", handleDialog);
+        this.page.once("dialog", handleDialog);
 
         try {
-            await this.submitButton.click();
-            if (dialogHandled) await dialogHandled;
-            return alertMessage;
+            const [, message] = await Promise.all([
+                this.submitButton.click(),
+                Promise.race([dialogMessage])
+            ]);
+            return message;
         } finally {
             this.page.off("dialog", handleDialog);
         }
