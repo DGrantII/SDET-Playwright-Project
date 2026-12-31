@@ -36,16 +36,15 @@ planetariumTest.beforeEach(async ({ loginPage, homePage, request }) => {
 });
 
 // Happy planet creation tests
-// for (const record of happyPlanetCreationData) {
-//     planetariumTest(
-//         `Happy Planet Creation: {planetName:${record.planetName}, filename:${record.filename}}`,
-//         async ({ homePage }) => {
-//             await homePage.createPlanet(record.planetName, record.filename);
-//             const result = await homePage.validatePlanet(record.planetName);
-//             expect(result, "Expected planet to exist in table").toBeTruthy();
-//         }
-//     )
-// }
+for (const record of happyPlanetCreationData) {
+    planetariumTest(
+        `Happy Planet Creation: {planetName:${record.planetName}, filename:${record.filename}}`,
+        async ({ homePage, page }) => {
+            await homePage.createPlanet(record.planetName, record.filename);
+            await expect(page.getByRole('cell', { name: record.planetName }), "Expected planet to exist in table").toBeVisible();
+        }
+    )
+}
 
 // Sad planet creation tests
 for (const record of sadPlanetCreationData) {
@@ -56,9 +55,11 @@ for (const record of sadPlanetCreationData) {
                 record.planetName = "";
             }
 
+            // Initializing dialog message and setting up wait for dialog
             let message:string = "";
             const dialogPromise = page.waitForEvent("dialog");
 
+            // Creating a handler for the dialog box
             page.on("dialog", async dialog => {
                 message = dialog.message();
                 await dialog.accept();

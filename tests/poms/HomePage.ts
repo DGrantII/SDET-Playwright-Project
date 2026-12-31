@@ -32,13 +32,4 @@ export class HomePOM {
         }
         await this.page.getByRole('button', { name: 'Submit Planet' }).click();
     }
-
-    /**
-     * Method to check if planet exists in planet table
-     * @param planetName The name of the planet
-     * @returns Returns true if planet exists in planet table; false otherwise
-     */
-    async validatePlanet(planetName:string): Promise<boolean> {
-        return await this.page.getByRole('cell', {name: planetName}).isVisible();
-    }
 }
