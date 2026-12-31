@@ -35,7 +35,7 @@ export class LoginPOM {
     }
 
     /**
-     * Submits the credentials and returns a dialog message, or null after a successful login.
+     * Method to the credentials and returns a dialog message, or null after a successful login.
      * @param username The username to input
      * @param password The password to input
      * @returns The dialog message, or null if no dialog was displayed

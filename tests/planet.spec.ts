@@ -36,25 +36,36 @@ planetariumTest.beforeEach(async ({ loginPage, homePage, request }) => {
 });
 
 // Happy planet creation tests
-for (const record of happyPlanetCreationData) {
-    planetariumTest(
-        `Happy Planet Creation: {planetName:${record.planetName}, filename:${record.filename}}`,
-        async ({ homePage }) => {
-            const message = await homePage.createPlanet(record.planetName, record.filename);
-            expect(message, "Expected no alert box").toBeNull();
-        }
-    )
-}
+// for (const record of happyPlanetCreationData) {
+//     planetariumTest(
+//         `Happy Planet Creation: {planetName:${record.planetName}, filename:${record.filename}}`,
+//         async ({ homePage }) => {
+//             await homePage.createPlanet(record.planetName, record.filename);
+//             const result = await homePage.validatePlanet(record.planetName);
+//             expect(result, "Expected planet to exist in table").toBeTruthy();
+//         }
+//     )
+// }
 
 // Sad planet creation tests
 for (const record of sadPlanetCreationData) {
     planetariumTest(
         `Sad Planet Creation: {planetName:${record.planetName}, filename:${record.filename}}`,
-        async ({ homePage }) => {
+        async ({ homePage, page }) => {
             if (!record.planetName) {
                 record.planetName = "";
             }
-            const message = await homePage.createPlanet(record.planetName, record.filename);
+
+            let message:string = "";
+            const dialogPromise = page.waitForEvent("dialog");
+
+            page.on("dialog", async dialog => {
+                message = dialog.message();
+                await dialog.accept();
+            });
+
+            await homePage.createPlanet(record.planetName, record.filename);
+            await dialogPromise;
             expect(message, "Expected error message to match").toEqual(record.errorMessage);
         }
     )

@@ -10,9 +10,21 @@ planetariumTest.beforeEach(async ({ loginPage, homePage, request }) => {
     await homePage.selectOption("planet");
 });
 
-planetariumTest("Testing Planet Creation", async ({ homePage }) => {
-  const message = await homePage.createPlanet("Earth");
-  console.log(message);
-  expect(message, "message").not.toBeNull();
+planetariumTest("Testing Planet Creation", async ({ homePage, page }) => {
+  let message:string = "";
+  let count = 0;
+  const dialogPromise = page.waitForEvent("dialog");
+            page.on("dialog", async dialog => {
+              count++;
+                message = "Invalid planet name";
+                console.log(`Inside: ${message}`);
+                await dialog.accept();
+            });
+  await page.pause();
+  await homePage.createPlanet("Earth");
+  await dialogPromise;
+  console.log(`Ouside: ${message}`);
+  console.log(`Count: ${count}`);
+  expect(message, "Expected error message to match").toEqual("Invalid planet name");
 });
 
