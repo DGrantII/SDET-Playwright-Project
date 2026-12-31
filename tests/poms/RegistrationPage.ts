@@ -36,40 +36,13 @@ export class RegistrationPOM {
     }
 
     /**
-     * Submits the credentials and returns a dialog message or null
+     * Method to register a new user
      * @param username The username to input
      * @param password The password to input
-     * @returns The dialog message
      */
-    async register(username: string, password: string): Promise<string | null> {
+    async register(username:string, password:string) {
         await this.usernameInput.fill(username);
         await this.passwordInput.fill(password);
-
-        let resolveDialog!: (message: string) => void;
-        let rejectDialog!: (message: Error) => void;
-        const dialogMessage = new Promise<string>((resolve, reject) => {
-            resolveDialog = resolve;
-            rejectDialog = reject;
-        });
-
-        const handleDialog = (dialog: Dialog) => {
-            const message = dialog.message();
-            dialog.accept().then(
-                () => resolveDialog(message),
-                rejectDialog
-            );
-        };
-
-        this.page.once("dialog", handleDialog);
-
-        try {
-            const [, message] = await Promise.all([
-                this.submitButton.click(),
-                Promise.race([dialogMessage])
-            ]);
-            return message;
-        } finally {
-            this.page.off("dialog", handleDialog);
-        }
+        await this.submitButton.click();
     }
 }

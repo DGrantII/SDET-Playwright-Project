@@ -36,7 +36,18 @@ for (const record of happyRegistrationData) {
     planetariumTest(
         `Happy Registration: {username:${record.username}, password:${record.password}}`,
         async ({ registrationPage, page }) => {
-            const message = await registrationPage.register(record.username, record.password);
+            // Initializing dialog message and setting up wait for dialog
+            let message = "";
+            const dialogPromise = page.waitForEvent("dialog");
+
+            // Creating a handler for the dialog box
+            page.on("dialog", async dialog => {
+                message = dialog.message();
+                await dialog.accept();
+            });
+
+            await registrationPage.register(record.username, record.password);
+            await dialogPromise;
             expect(message, "Expected alert box message to match").toEqual("Account created successfully");
             await expect(page, "Expected redirection to login page").toHaveTitle("Planetarium Login");
         }
@@ -47,8 +58,20 @@ for (const record of happyRegistrationData) {
 for (const record of sadRegistrationData) {
     planetariumTest(
         `Sad Registration: {username: ${record.username}, password:${record.password}}`,
-        async ({ registrationPage }) => {
-            const message = await registrationPage.register(record.username, record.password);
+        async ({ registrationPage, page }) => {
+            // Initializing dialog message and setting up wait for dialog
+            let message = "";
+            const dialogPromise = page.waitForEvent("dialog");
+
+            // Creating handler for the dialog box
+            page.on("dialog", async dialog => {
+                message = dialog.message();
+                await dialog.accept();
+            });
+
+
+            await registrationPage.register(record.username, record.password);
+            await dialogPromise;
             expect(message, "Expected alert box message to match").toEqual(record.errorMessage);
         }
     );
