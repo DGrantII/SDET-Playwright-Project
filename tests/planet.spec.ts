@@ -2,7 +2,6 @@ import fs from "fs";
 import { parse } from "csv-parse/sync";
 import { expect } from "@playwright/test";
 import { planetariumTest } from "./interfaces/fixtures.js";
-import { HomePOM } from "./poms/homePage.js";
 
 // Declaring interfaces for the CSV test data
 interface HappyPlanetCreationInterface {
@@ -56,7 +55,7 @@ for (const record of sadPlanetCreationData) {
             }
 
             // Initializing dialog message and setting up wait for dialog
-            let message:string = "";
+            let message = "";
             const dialogPromise = page.waitForEvent("dialog");
 
             // Creating a handler for the dialog box

@@ -1,0 +1,6 @@
+moonName,planetId,filename
+M,1,
+Moon0000000000000000000000000,1,
+Moon-_ 2,1,
+Yavin IV,1,tests/imageData/JPG.jpg
+LV-426,1,tests/imageData/PNG.png
