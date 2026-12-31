@@ -75,7 +75,7 @@ for (const record of sadPlanetCreationData) {
 planetariumTest("Happy Planet Deletion: Earth", async ({ homePage, page }) => {
     const PLANET_NAME = "Earth";
     await homePage.deletePlanet(PLANET_NAME);
-    await expect(page.getByRole('cell', { name: PLANET_NAME, exact: true }), "Expected planet not to exist").not.toBeVisible();
+    await expect(page.getByRole('cell', { name: PLANET_NAME, exact: true }), "Expected planet to no longer exist").not.toBeVisible();
 });
 
 // Sad planet deletion
@@ -107,6 +107,6 @@ planetariumTest("Validating planet ownership", async ({ homePage, page }) => {
     await homePage.createPlanet('Nidavellir');
     const rows = await homePage.getPlanetRow();
     for (const row of rows) {
-        await expect(row.getByRole('cell').nth(3), "Expected planet ID to match").toContainText('1');
+        await expect(row.getByRole('cell').nth(3), "Expected owner to match").toContainText('1');
     }
 });

@@ -72,3 +72,42 @@ for (const record of sadMoonCreationData) {
         }
     )
 }
+
+// Happy moon deletion
+planetariumTest("Happy Moon Deletion: Luna", async ({ homePage, page }) => {
+    const MOON_NAME = "Luna";
+    await homePage.deleteMoon(MOON_NAME);
+    await expect(page.getByRole('cell', { name: MOON_NAME, exact: true }), "Expected moon to no longer exist").not.toBeVisible();
+});
+
+// Sad moon deletion
+[
+    "Endor", "Titan", "Earth"
+].forEach(moonName => {
+    planetariumTest(
+        `Sad Moon Deletion: ${moonName}`,
+        async ({ homePage, page }) => {
+            let message = "";
+            const dialogPromise = page.waitForEvent("dialog");
+
+            // Creating handler for dialog box
+            page.on("dialog", async dialog => {
+                message = dialog.message();
+                dialog.accept();
+            });
+
+            await homePage.deleteMoon(moonName);
+            await dialogPromise;
+            expect(message, "Expected error message to match").toEqual("Invalid moon name");
+        }
+    );
+});
+
+// Validate moon belongs to planet
+planetariumTest("Validating Moon Ownership", async ({ homePage, page }) => {
+    await homePage.createMoon('Concordia', '1');
+    const rows = await homePage.getMoonRow();
+    for (const row of rows) {
+        await expect(row.getByRole('cell').nth(3), "Expected owner to match").toContainText('1');
+    }
+})
