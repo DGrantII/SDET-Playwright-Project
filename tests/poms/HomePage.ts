@@ -1,4 +1,4 @@
-import { type Page, type Dialog } from "@playwright/test";
+import { type Page, type Dialog, type Locator } from "@playwright/test";
 
 export class HomePOM {
     // Initializing page and some page elements
@@ -31,5 +31,22 @@ export class HomePOM {
             await this.page.getByRole('button', { name: 'Choose File' }).setInputFiles(filename);
         }
         await this.page.getByRole('button', { name: 'Submit Planet' }).click();
+    }
+
+    /**
+     * Method to delete a planet
+     * @param planetName The name of the planet
+     */
+    async deletePlanet(planetName:string) {
+        await this.page.getByRole('textbox', { name: 'name for celestial body'}).fill(planetName);
+        await this.page.getByRole('button', { name: 'Delete' }).click();
+    }
+
+    /**
+     * Method to get the locator all rows containing a planet
+     * @returns Array of Locators for each row containing a planet
+     */
+    async getPlanetRow():Promise<Array<Locator>> {
+        return await this.page.getByRole('row', { name: 'planet'}).all();
     }
 }

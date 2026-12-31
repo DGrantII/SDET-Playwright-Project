@@ -1,6 +1,6 @@
 import type { LoginPOM } from "../poms/loginPage.js";
 import type { RegistrationPOM } from "../poms/registrationPage.js";
-import type { HomePOM } from "../poms/HomePage.js";
+import type { HomePOM } from "../poms/homePage.js";
 
 export interface PlanetariumFixtures {
     loginPage: LoginPOM,

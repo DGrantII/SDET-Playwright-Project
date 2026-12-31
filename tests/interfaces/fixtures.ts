@@ -2,7 +2,7 @@ import { test as base } from "@playwright/test";
 import type { PlanetariumFixtures } from "./interfaces.js";
 import { LoginPOM } from "../poms/loginPage.js";
 import { RegistrationPOM } from "../poms/registrationPage.js";
-import { HomePOM } from "../poms/HomePage.js";
+import { HomePOM } from "../poms/homePage.js";
 
 export const planetariumTest = base.extend<PlanetariumFixtures>({
     loginPage: async ({ page }, use) => {
