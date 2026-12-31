@@ -7,3 +7,42 @@ planetariumTest.beforeEach(async ({ loginPage, page }) => {
     await expect(page, "Ensuring user is on login page").toHaveTitle("Planetarium Login");
 });
 
+// Happy user login
+[
+    {username: "Batman", password: "Iamthenight1939"},
+    {username: "Superman", password: "Iamop1938"}
+].forEach(record => {
+    planetariumTest(
+        `Happy User Login: {username:${record.username}, password:${record.password}}`,
+        async ({ loginPage, page }) => {
+            await loginPage.login(record.username, record.password);
+            await expect(page, "Expected redirection to home page").toHaveTitle("Home");
+        }
+    );
+});
+
+// Sad user login
+[
+    {username: "Joker", password: "Iamthenight1939"},
+    {username: "Batman", password: "Iamthekite2013"}
+].forEach(record => {
+    planetariumTest(
+        `Sad User Login: {username:${record.username}, password:${record.password}}`,
+        async ({ loginPage, page }) => {
+            // Initializing dialog message and setting up wait for dialog
+            let message = "";
+            const dialogPromise = page.waitForEvent("dialog");
+
+            // Creating handler for the dialog box
+            page.on("dialog", async dialog => {
+                message = dialog.message();
+                await dialog.accept();
+            });
+
+            await loginPage.login(record.username, record.password);
+            await dialogPromise;
+            expect(message, "Expected error message to match").toEqual("Invalid credentials");
+            await expect(page, "Expected no redirection").toHaveTitle("Planetarium Login");
+        }
+    );
+});

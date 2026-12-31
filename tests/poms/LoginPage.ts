@@ -40,43 +40,9 @@ export class LoginPOM {
      * @param password The password to input
      * @returns The dialog message, or null if no dialog was displayed
      */
-    async login(username: string, password: string): Promise<string | null> {
+    async login(username:string, password:string) {
         await this.usernameInput.fill(username);
         await this.passwordInput.fill(password);
-
-        // The app checks credentials asynchronously, so the dialog may appear after click resolves.
-        let resolveDialog!: (message: string) => void;
-        let rejectDialog!: (error: Error) => void;
-        const dialogMessage = new Promise<string>((resolve, reject) => {
-            resolveDialog = resolve;
-            rejectDialog = reject;
-        });
-
-        const handleDialog = (dialog: Dialog) => {
-            // Read the message before accepting the dialog to unblock the page.
-            const message = dialog.message();
-            dialog.accept().then(
-                () => resolveDialog(message),
-                rejectDialog
-            );
-        };
-
-        this.page.once("dialog", handleDialog);
-        // Successful authentication navigates instead of showing a dialog.
-        const successfulLogin = this.page
-            .waitForURL(url => url.pathname.endsWith("/planetarium"), { waitUntil: "commit" })
-            .then(() => null);
-
-        try {
-            // Return the dialog message on failure, or null when login navigation succeeds.
-            const [, message] = await Promise.all([
-                this.submitButton.click(),
-                Promise.race([dialogMessage, successfulLogin])
-            ]);
-            return message;
-        } finally {
-            // Clean up the listener when the login outcome completes without a dialog.
-            this.page.off("dialog", handleDialog);
-        }
+        await this.submitButton.click();
     }
 }
