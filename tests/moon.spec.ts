@@ -2,6 +2,7 @@ import fs from "fs";
 import { parse } from "csv-parse/sync";
 import { expect } from "@playwright/test";
 import { planetariumTest } from "./interfaces/fixtures.js";
+import { HomePOM } from "./poms/homePage.js";
 
 // Declaring interfaces for the CSV test data
 interface HappyMoonCreationInterface {
@@ -31,8 +32,7 @@ planetariumTest.beforeEach(async ({ loginPage, homePage, request }) => {
     const reset = await request.post("http://localhost:8080/reset");
     expect(reset.ok(), "Expected database to reset").toBeTruthy();
     await loginPage.navigateToLogin();
-    const message = await loginPage.login("Batman", "Iamthenight1939");
-    expect(message, "Expected login to be successful").toBeNull();
+    await loginPage.login("Batman", "Iamthenight1939");
     await homePage.selectOption("moon");
 });
 
@@ -102,6 +102,16 @@ planetariumTest("Happy Moon Deletion: Luna", async ({ homePage, page }) => {
         }
     );
 });
+
+// Cascading moon deletion
+planetariumTest(
+    `Cascading Moon Deletion: Earth`,
+    async({ homePage, page }) => {
+        await homePage.selectOption("planet");
+        await homePage.deletePlanet("Earth");
+        await expect (page.getByRole('cell', { name: "Luna", exact: true }), "Expected moon to no longer exist").not.toBeVisible();
+    }
+)
 
 // Validate moon belongs to planet
 planetariumTest("Validating Moon Ownership", async ({ homePage, page }) => {

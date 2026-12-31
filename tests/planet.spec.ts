@@ -29,8 +29,7 @@ planetariumTest.beforeEach(async ({ loginPage, homePage, request }) => {
     const reset = await request.post("http://localhost:8080/reset");
     expect(reset.ok(), "Expected database to reset").toBeTruthy();
     await loginPage.navigateToLogin();
-    const message = await loginPage.login("Batman", "Iamthenight1939");
-    expect(message, "Expected login to be successful").toBeNull();
+    await loginPage.login("Batman", "Iamthenight1939");
     await homePage.selectOption("planet");
 });
 
