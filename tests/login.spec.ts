@@ -65,3 +65,15 @@ planetariumTest(
         await expect(page, "Expected to be redirected to login").toHaveTitle("Planetarium Login");
     }
 );
+
+// Testing opening a new tab while logged in
+planetariumTest("Testing Open New Tab", async ({ loginPage, context }) => {
+    await loginPage.login("Batman", "Iamthenight1939");
+    const newPage = await context.newPage();
+    await newPage.goto("http://localhost:8080/planetarium/");
+    await expect(newPage, "Expected to be on the home page").toHaveTitle("Home");
+    await expect(
+        newPage.getByRole('heading', { name: 'Welcome to the Home Page' }),
+        "Expected header to contain username"
+    ).toContainText("Batman");
+});
