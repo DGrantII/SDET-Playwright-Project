@@ -13,6 +13,13 @@ export class HomePOM {
     }
 
     /**
+     * Method to click the Logout button
+     */
+    async logout() {
+        await this.page.getByRole('button', { name: 'Logout'}).click();
+    }
+
+    /**
      * Method to select an option from the dropdown
      * @param value The option to select from the dropdown. Either "planet" or "moon"
      */

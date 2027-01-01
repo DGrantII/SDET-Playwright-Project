@@ -46,3 +46,22 @@ planetariumTest.beforeEach(async ({ loginPage, page }) => {
         }
     );
 });
+
+// Navigate to home without logging in test
+planetariumTest(
+    "Navigate to Home without Login",
+    async ({ page }) => {
+        await page.goto("http://localhost:8080/planetarium");
+        await expect(page, "Expected to be redirected to login").toHaveTitle("Planetarium Login");
+    }
+);
+
+// Logout test
+planetariumTest(
+    "Logout",
+    async ({ loginPage, homePage, page }) => {
+        await loginPage.login("Batman", "Iamthenight1939");
+        await homePage.logout();
+        await expect(page, "Expected to be redirected to login").toHaveTitle("Planetarium Login");
+    }
+);
