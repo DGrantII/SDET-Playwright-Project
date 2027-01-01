@@ -47,6 +47,15 @@ planetariumTest.beforeEach(async ({ loginPage, page }) => {
     );
 });
 
+// Test clicking register link
+planetariumTest(
+    "Navigate to Registration",
+    async ({ loginPage, page }) => {
+        await loginPage.navigateToLogin();
+        await expect(page, "Expected to be on registration page").toHaveTitle("Account Creation");
+    }
+)
+
 // Navigate to home without logging in test
 planetariumTest(
     "Navigate to Home without Login",
