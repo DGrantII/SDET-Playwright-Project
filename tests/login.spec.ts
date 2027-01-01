@@ -51,7 +51,7 @@ planetariumTest.beforeEach(async ({ loginPage, page }) => {
 planetariumTest(
     "Navigate to Registration",
     async ({ loginPage, page }) => {
-        await loginPage.navigateToLogin();
+        await loginPage.navigateToRegistration();
         await expect(page, "Expected to be on registration page").toHaveTitle("Account Creation");
     }
 )
